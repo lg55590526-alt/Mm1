@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#163d63">
+<title>مكتبة وخدمة مدارس الأحد</title>
+<style>
+:root{--navy:#163d63;--blue:#246b9b;--green:#23845d;--bg:#f2f6f8;--card:#fff;--text:#203244;--muted:#687b8b;--line:#dce6eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.65}
+header{background:linear-gradient(125deg,#123252,#246b91);color:#fff;padding:18px 15px 20px}
+.head{max-width:1000px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:#ffffff20;display:grid;place-items:center;font-size:27px}
+h1{font-size:22px;margin:10px 0 2px}.sub{margin:0;color:#e1edf4;font-size:13px}
+main{max-width:1000px;margin:auto;padding:14px 12px 90px}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 16px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.nav button{border:1px solid var(--line);background:var(--card);color:var(--navy);padding:10px 4px;border-radius:12px;font-size:13px;font-weight:bold}
+.nav button.active{background:var(--navy);color:white;border-color:var(--navy)}
+.page{display:none}.page.active{display:block}.section-title{font-size:20px;margin:8px 0 12px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:0 4px 14px #15344b0b}
+.book-card{display:flex;flex-direction:column;gap:8px}.book-card strong{font-size:16px}.year-icon{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;margin-left:6px;font-size:19px;vertical-align:middle}.year-1{background:#e2efff;color:#1764b0}.year-2{background:#e1f5e9;color:#16834a}.year-3{background:#fff0d9;color:#b96b08}.year-4{background:#f2e8ff;color:#7842b8}.year-5{background:#ffe7ed;color:#c23d68}.year-6{background:#dff5f4;color:#087f7a}.muted,.hint{color:var(--muted);font-size:13px}
+button,.btn{font:inherit;border:0;border-radius:10px;padding:10px 13px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.primary{background:var(--blue);color:#fff}.green{background:var(--green);color:#fff}.light{background:#eaf1f5;color:var(--navy)}.danger{background:#fff0ef;color:#a7352d}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd8e0;border-radius:10px;background:white;color:#203244;font:inherit;margin:4px 0 10px}
+textarea{min-height:82px;resize:vertical}label{font-weight:bold;font-size:14px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.bookviewer{display:none;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.bookviewer.show{display:block}.viewerhead{display:flex;justify-content:space-between;align-items:center;padding:10px;background:#eaf1f5;gap:8px}.bookviewer iframe{width:100%;height:70vh;border:0;background:#fff}
+.list{display:grid;gap:9px;margin-top:12px}.record{background:white;border:1px solid var(--line);border-radius:12px;padding:12px}
+.record h3{margin:0 0 5px;font-size:16px}.record p{margin:3px 0}
+.pill{display:inline-block;padding:3px 9px;border-radius:20px;background:#e8f5ee;color:#176b45;font-size:12px}
+.pill.absent{background:#fff0ed;color:#a43c31}
+.empty{padding:20px;text-align:center;color:var(--muted);background:white;border-radius:12px}
+footer{text-align:center;color:#fff;font-size:17px;font-weight:800;padding:19px 12px;background:linear-gradient(120deg,#163d63,#23845d);letter-spacing:.2px}footer strong{display:block;font-size:20px;color:#ffe29a;margin-top:3px}
+@media(max-width:520px){.nav button{font-size:11px;padding:9px 2px}.bookviewer iframe{height:65vh}h1{font-size:19px}.section-title{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="head">
+ <div class="brand"><div class="logo">✝</div><div><strong>مكتبة وخدمة مدارس الأحد</strong><div class="sub">المرحلة الابتدائية</div></div></div>
+ <h1>نتعلّم وننمو في محبة الله</h1><p class="sub">الكتب • الحضور والغياب • تحضير الدروس</p>
+</div></header>
+<main>
+<nav class="nav" aria-label="الأقسام الرئيسية">
+ <button class="active" data-page="sunday">📖 مدارس الأحد</button>
+ <button data-page="school">🏫 كتب المدرسة</button>
+ <button data-page="attendance">🗓️ الحضور والغياب</button>
+ <button data-page="prep">📝 تحضير الدرس</button>
+</nav>
+
+<section class="page active" id="sunday">
+ <h2 class="section-title">📖 كتب مدارس الأحد</h2>
+ <p class="hint">اختر الصف، ثم اضغط «فتح داخل التطبيق» لعرض الكتاب هنا.</p>
+ <div class="grid" id="sundayBooks"></div>
+ <div class="bookviewer" id="viewerSunday"><div class="viewerhead"><strong id="viewerSundayTitle">عرض الكتاب</strong><button class="light" onclick="closeViewer('viewerSunday')">إغلاق ✕</button></div><iframe id="frameSunday" title="كتاب مدارس الأحد" allow="autoplay"></iframe></div>
+</section>
+
+<section class="page" id="school">
+ <h2 class="section-title">🏫 كتب التربية الدينية المسيحية – المدرسة</h2>
+ <div class="row" style="margin-bottom:10px">
+  <button class="active primary" id="term1" onclick="showSchool('1',this)">الفصل الدراسي الأول</button>
+  <button class="light" id="term2" onclick="showSchool('2',this)">الفصل الدراسي الثاني</button>
+  <button class="light" id="official" onclick="showSchool('official',this)">روابط الوزارة</button>
+ </div>
+ <div class="grid" id="schoolBooks"></div>
+ <div class="bookviewer" id="viewerSchool"><div class="viewerhead"><strong id="viewerSchoolTitle">عرض الكتاب</strong><button class="light" onclick="closeViewer('viewerSchool')">إغلاق ✕</button></div><iframe id="frameSchool" title="كتاب المدرسة" allow="autoplay"></iframe></div>
+ <p class="hint">بعض الروابط قد لا تسمح بالعرض داخل التطبيق؛ عندها استخدم زر «فتح خارجي».</p>
+</section>
+
+<section class="page" id="attendance">
+ <h2 class="section-title">🗓️ تسجيل حضور وغياب الأطفال</h2>
+ <div class="card">
+  <div class="formgrid">
+   <div><label for="attDate">تاريخ الاجتماع</label><input type="date" id="attDate"></div>
+   <div><label for="childName">اسم الطفل</label><input id="childName" placeholder="اكتب اسم الطفل"></div>
+   <div><label for="childClass">الفصل / الصف</label><select id="childClass"><option>الأول الابتدائي</option><option>الثاني الابتدائي</option><option>الثالث الابتدائي</option><option>الرابع الابتدائي</option><option>الخامس الابتدائي</option><option>السادس الابتدائي</option></select></div>
+  </div>
+  <div class="row"><button class="green" onclick="addChild()">إضافة طفل للقائمة</button><button class="light" onclick="markAll('present')">تحديد الكل حاضر</button><button class="light" onclick="saveAttendance()">حفظ سجل اليوم</button></div>
+  <p class="hint">أضف أسماء الأطفال مرة واحدة، ثم حدّد حالة كل طفل في كل اجتماع. البيانات محفوظة على هذا الجهاز.</p>
+ </div>
+ <div class="row" style="margin-top:12px"><div class="card"><strong>الأطفال: <span id="countChildren">0</span></strong></div><div class="card"><strong>حاضر: <span id="countPresent">0</span></strong></div><div class="card"><strong>غائب: <span id="countAbsent">0</span></strong></div></div>
+ <div id="childrenList" class="list"></div>
+ <div class="card" style="margin-top:14px"><h3 style="margin-top:0">سجلات الحضور السابقة</h3><div id="attendanceHistory" class="list"></div></div>
+</section>
+
+<section class="page" id="prep">
+ <h2 class="section-title">📝 صفحة تحضير الدرس للخادم</h2>
+ <div class="card">
+  <div class="formgrid">
+   <div><label>اسم الخادم</label><input id="servant" placeholder="اسم الخادم"></div>
+   <div><label>الصف</label><select id="prepClass"><option>الأول الابتدائي</option><option>الثاني الابتدائي</option><option>الثالث الابتدائي</option><option>الرابع الابتدائي</option><option>الخامس الابتدائي</option><option>السادس الابتدائي</option></select></div>
+   <div><label>تاريخ الدرس</label><input type="date" id="prepDate"></div>
+   <div><label>عنوان الدرس</label><input id="lessonTitle" placeholder="عنوان الدرس"></div>
+   <div><label>الآية الكتابية</label><input id="verse" placeholder="الآية ومرجعها"></div>
+   <div><label>هدف الدرس</label><textarea id="objective" placeholder="ماذا نريد أن يتعلم الأطفال؟"></textarea></div>
+   <div><label>التمهيد</label><textarea id="intro" placeholder="كيف تبدأ الدرس؟"></textarea></div>
+   <div><label>شرح الدرس</label><textarea id="explanation" placeholder="النقاط الأساسية للشرح"></textarea></div>
+   <div><label>الوسائل التعليمية</label><textarea id="tools" placeholder="صور، وسائل إيضاح، نشاط..."></textarea></div>
+   <div><label>أسئلة للمراجعة</label><textarea id="questions" placeholder="أسئلة تسألها للأطفال"></textarea></div>
+   <div><label>التطبيق العملي</label><textarea id="application" placeholder="كيف يطبق الطفل الدرس؟"></textarea></div>
+   <div><label>ملاحظات الخادم</label><textarea id="notes" placeholder="ملاحظات إضافية"></textarea></div>
+  </div>
+  <div class="row"><button class="green" onclick="saveLesson()">حفظ التحضير</button><button class="light" onclick="clearLesson()">تفريغ الحقول</button></div>
+ </div>
+ <h3 class="section-title">التحضيرات المحفوظة</h3><div id="lessonList" class="list"></div>
+</section>
+<footer>تطوير التطبيق<strong>الشماس عماد ميخائيل</strong></footer>
+</main>
+<script>
+const sundayLinks=[
+["الصف الأول الابتدائي","https://drive.google.com/file/d/1rYj9WwJ6-nn2hAzHVhiA-dihbwS43GNq/view?usp=drivesdk"],
+["الصف الثاني الابتدائي","https://drive.google.com/file/d/1rHvDBMJve8zr6wza5duL_z0CAnnhVj6k/view?usp=drivesdk"],
+["الصف الثالث الابتدائي","https://drive.google.com/file/d/1rQo_Vpvk-h6efLJoQtfASsQiJcwoq3fG/view?usp=drivesdk"],
+["الصف الرابع الابتدائي","https://drive.google.com/file/d/1rUdAD4uDtrspSG3Mqa7d0tJjCptHOE3w/view?usp=drivesdk"],
+["الصف الخامس الابتدائي","https://drive.google.com/file/d/1rbtTKfYKnmAvXKr_stMnZI-SKyy5AoRu/view?usp=drivesdk"],
+["الصف السادس الابتدائي","https://drive.google.com/file/d/1rW8GbY-qjvHXV38tc3GrbMZ9Mh_UFvlW/view?usp=drivesdk"]];
+const ministry=[
+["الصف الأول الابتدائي","https://drive.google.com/file/d/14PtkqrsvKn3vL5YAHnjDXfrDFdv8Aem3/view?usp=drivesdk"],
+["الصف الثاني الابتدائي","https://drive.google.com/file/d/1mFP_M83daAYlUDpxHeoU0Ry4BqzEnu9P/view?usp=drivesdk"],
+["الصف الثالث الابتدائي","https://drive.google.com/file/d/1VKfDRHLUTV-6q71J4nGC_q3NaITzNsI0/view?usp=drivesdk"],
+["الصف الرابع الابتدائي","https://drive.google.com/file/d/1RUo7HmvrV6HLl0Zx1iPkDj9BV5BvPDnD/view?usp=drivesdk"],
+["الصف الخامس الابتدائي","https://drive.google.com/file/d/1g55U8hRz6IyNXAwl7bHuX7mM0NhN5F5G/view?usp=drivesdk"]];
+const official=[
+["الصف الأول الابتدائي – ترم أول 2026/2027","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary1/Term1/StudentBook/Cristian_religion_prim1_t1.pdf"],
+["الصف الرابع الابتدائي – ترم أول 2026/2027","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Cristian_religion_prim4_t1.pdf"],
+["تجميع كتب الترم الأول – يتضمن الصف السادس","https://www.facebook.com/Elchannel.christian/posts/1699490078854630/"],
+["توزيع منهج 2026/2027","https://www.facebook.com/Elchannel.christian/posts/1597685332368439/"]];
+function drivePreview(url){const m=url.match(/\/d\/([^/]+)/);return m?'https://drive.google.com/file/d/'+m[1]+'/preview':url}
+function makeBookCards(items,kind){return items.map(([name,url],i)=>`<article class="card book-card"><strong><span class="year-icon year-${(i%6)+1}">📖</span>${name}</strong><span class="muted">${kind}</span><div class="row"><button class="primary" onclick="openBook('${kind==='مدارس الأحد'?'sunday':'school'}',${i})">فتح داخل التطبيق</button><a class="btn light" href="${url}" target="_blank" rel="noopener">فتح خارجي</a></div></article>`).join('')}
+document.getElementById('sundayBooks').innerHTML=makeBookCards(sundayLinks,'مدارس الأحد');
+let schoolSet=ministry;
+function showSchool(term,btn){document.querySelectorAll('#school .row button').forEach(b=>b.className='light');btn.className='primary';schoolSet=term==='official'?official:term==='1'?ministry:[];document.getElementById('schoolBooks').innerHTML=schoolSet.length?makeBookCards(schoolSet,term==='official'?'روابط الوزارة':'كتب الفصل الدراسي الأول'):'<div class="empty">روابط كتب الفصل الدراسي الثاني لم تُضف بعد.</div>';closeViewer('viewerSchool')}
+showSchool('1',document.getElementById('term1'));
+function openBook(which,index){const arr=which==='sunday'?sundayLinks:schoolSet;const url=arr[index][1],viewer=document.getElementById(which==='sunday'?'viewerSunday':'viewerSchool'),frame=document.getElementById(which==='sunday'?'frameSunday':'frameSchool'),title=document.getElementById(which==='sunday'?'viewerSundayTitle':'viewerSchoolTitle');title.textContent=arr[index][0];frame.src=drivePreview(url);viewer.classList.add('show');viewer.scrollIntoView({behavior:'smooth',block:'start'})}
+function closeViewer(id){document.getElementById(id).classList.remove('show');const f=document.getElementById(id==='viewerSunday'?'frameSunday':'frameSchool');f.src='about:blank'}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-page]').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.page).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}));
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let children=get('church_children_v1',[]),attendance=get('church_attendance_v1',{}),lessons=get('church_lessons_v1',[]);
+const today=new Date().toISOString().slice(0,10);document.getElementById('attDate').value=today;document.getElementById('prepDate').value=today;
+function addChild(){const name=document.getElementById('childName').value.trim(),cls=document.getElementById('childClass').value;if(!name){alert('اكتب اسم الطفل أولاً');return}if(children.some(c=>c.name===name&&c.cls===cls)){alert('الطفل موجود بالفعل في هذه القائمة');return}children.push({id:Date.now()+Math.random(),name,cls});put('church_children_v1',children);document.getElementById('childName').value='';renderChildren()}
+function statusFor(id){const date=document.getElementById('attDate').value||today;return (attendance[date]||{})[id]||'present'}
+function setStatus(id,val){const date=document.getElementById('attDate').value||today;attendance[date]=attendance[date]||{};attendance[date][id]=val;updateCounts()}
+function markAll(val){children.forEach(c=>setStatus(c.id,val));renderChildren()}
+function saveAttendance(){const date=document.getElementById('attDate').value;if(!date){alert('اختر التاريخ');return}put('church_attendance_v1',attendance);renderHistory();alert('تم حفظ سجل الحضور على هذا الجهاز')}
+function renderChildren(){const box=document.getElementById('childrenList');box.innerHTML=children.length?children.map(c=>`<div class="record"><div class="row"><div><strong>${esc(c.name)}</strong><div class="muted">${esc(c.cls)}</div></div><select aria-label="حالة الحضور" onchange="setStatus('${c.id}',this.value)"><option value="present" ${statusFor(c.id)==='present'?'selected':''}>حاضر</option><option value="absent" ${statusFor(c.id)==='absent'?'selected':''}>غائب</option></select><button class="danger" onclick="removeChild('${c.id}')">حذف</button></div></div>`).join(''):'<div class="empty">لم تُضف أسماء أطفال بعد.</div>';updateCounts()}
+function removeChild(id){if(!confirm('هل تريد حذف الطفل من القائمة؟'))return;children=children.filter(c=>String(c.id)!==String(id));put('church_children_v1',children);renderChildren()}
+function updateCounts(){let p=0,a=0;children.forEach(c=>statusFor(c.id)==='present'?p++:a++);document.getElementById('countChildren').textContent=children.length;document.getElementById('countPresent').textContent=p;document.getElementById('countAbsent').textContent=a}
+document.getElementById('attDate').addEventListener('change',renderChildren);
+function renderHistory(){const box=document.getElementById('attendanceHistory'),dates=Object.keys(attendance).sort().reverse();box.innerHTML=dates.length?dates.map(d=>{let vals=Object.values(attendance[d]),p=vals.filter(x=>x==='present').length,a=vals.filter(x=>x==='absent').length;return `<div class="record"><strong>${d}</strong><p>حاضر: ${p} — غائب: ${a}</p></div>`}).join(''):'<div class="empty">لا توجد سجلات محفوظة حتى الآن.</div>'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveLesson(){const ids=['servant','prepClass','prepDate','lessonTitle','verse','objective','intro','explanation','tools','questions','application','notes'];let item={};ids.forEach(id=>item[id]=document.getElementById(id).value.trim());if(!item.lessonTitle){alert('اكتب عنوان الدرس أولاً');return}item.id=Date.now();lessons.unshift(item);put('church_lessons_v1',lessons);renderLessons();alert('تم حفظ تحضير الدرس')}
+function clearLesson(){['servant','lessonTitle','verse','objective','intro','explanation','tools','questions','application','notes'].forEach(id=>document.getElementById(id).value='')}
+function renderLessons(){const box=document.getElementById('lessonList');box.innerHTML=lessons.length?lessons.map(l=>`<article class="record"><h3>${esc(l.lessonTitle)}</h3><p class="muted">${esc(l.prepClass)} • ${esc(l.prepDate)} • الخادم: ${esc(l.servant||'—')}</p><p><b>الآية:</b> ${esc(l.verse||'—')}</p><p><b>الهدف:</b> ${esc(l.objective||'—')}</p><details><summary>عرض التحضير كاملًا</summary>${[['التمهيد','intro'],['الشرح','explanation'],['الوسائل','tools'],['الأسئلة','questions'],['التطبيق','application'],['ملاحظات','notes']].map(([t,k])=>`<p><b>${t}:</b> ${esc(l[k]||'—')}</p>`).join('')}</details><div class="row"><button class="light" onclick="printLesson(${l.id})">طباعة التحضير</button><button class="danger" onclick="deleteLesson(${l.id})">حذف</button></div></article>`).join(''):'<div class="empty">لم يتم حفظ تحضيرات بعد.</div>'}
+function deleteLesson(id){if(!confirm('حذف هذا التحضير؟'))return;lessons=lessons.filter(l=>l.id!==id);put('church_lessons_v1',lessons);renderLessons()}
+function printLesson(id){const l=lessons.find(x=>x.id===id);if(!l)return;const fields=[['الخادم','servant'],['الصف','prepClass'],['التاريخ','prepDate'],['عنوان الدرس','lessonTitle'],['الآية','verse'],['الهدف','objective'],['التمهيد','intro'],['الشرح','explanation'],['الوسائل','tools'],['الأسئلة','questions'],['التطبيق','application'],['ملاحظات','notes']];const w=window.open('','_blank');w.document.write('<html lang="ar" dir="rtl"><meta charset="utf-8"><title>تحضير درس</title><body style="font-family:Tahoma,Arial;padding:25px;line-height:1.9"><h2>تحضير درس مدارس الأحد</h2>'+fields.map(([t,k])=>'<p><b>'+t+':</b> '+esc(l[k]||'—')+'</p>').join('')+'</body></html>');w.document.close();w.print()}
+renderChildren();renderHistory();renderLessons();
+</script>
+</body></html>
